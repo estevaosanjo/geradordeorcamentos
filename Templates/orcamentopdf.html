@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orçamento</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+        
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pdf.css') }}">
+</head>
+<body>
+    <div class="pagina-pdf">
+       
+        <header class="cabecalho-pdf"> 
+            <div class="logo-pdf">
+                {% if logo_url %}
+                    <img src="{{ logo_url }}" alt="Logo da Empresa">
+                {% endif %}
+            </div>
+            <div class="dados_empresa-pdf">
+                <h2>Nome da Empresa</h2>
+                <p>CNPJ: 12.345.678/0001-90</p>
+                <p>Website: www.empresa.com</p>
+            </div>
+            <div class="contato-pdf">
+                <p>Whatsapp: (11) 91234-5678</p>
+                <p>Instagram: @empresa</p>
+                <p>Email: contato@empresa.com</p>
+            </div>
+        </header>
+
+        <section class="titulo-pdf">
+            <h1>Orçamento</h1>
+        </section>
+
+        <section class="fundo-pdf">
+
+            <main class="conteudo-pdf">
+                <section class="dadoscliente-pdf">
+                    <p>Nome do Cliente: João da Silva</p>
+                    <p>Número do Orçamento: 001</p>
+                    <p>Data: 01/08/2026</p>
+                </section>
+
+                <section class="tabela-pdf">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Descrição</th>
+                                <th>Quantidade</th>
+                                <th>Preço Unitário</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Serviço 1</td>
+                                <td>2</td>
+                                <td>R$ 100,00</td>
+                                <td>R$ 200,00</td>
+                            </tr>
+                            <tr>
+                                <td>Serviço 2</td>
+                                <td>1</td>
+                                <td>R$ 150,00</td>
+                                <td>R$ 150,00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="total-pdf">
+                    <p>Total: R$ 350,00</p>
+                </section>
+
+                <section class="informacoes-pdf">
+                    <p>Validade do orçamento: 30 dias</p>
+                    <p>Forma de pagamento: À vista</p>
+                    <p>Observações: Este orçamento é válido por 30 dias a partir da data de emissão.</p>
+                </section>
+            </main>
+
+            <footer class="rodape-pdf">
+                <p>Criado por <a href="https://github.com/estevaosanjo" target="_blank">Estevão S. Anjo</a></p>
+                <label>
+                    <img src="/static/assinatura.png" alt="Assinatura"  width="35px" height="20px">
+                </label>
+            </footer>
+
+        </section>
+
+    </div>
+</body>
+</html>
