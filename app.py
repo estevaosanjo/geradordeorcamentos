@@ -1,15 +1,16 @@
-from flask import Flask, render_template, request
+from flask import Flask
+from flask import render_template
+from flask import request
 from livereload import Server
 
-app = Flask(__name__)
 
+app = Flask(__name__)
 
 @app.route("/")
 def inicio():
     return render_template("index.html")
 
-
-@app.route("/gerar-orcamentos", methods=["POST"])
+@app.route("/gerar-pdf", methods=["POST"])
 def gerarorcamento():
 
     logo = request.files.get("logo")
@@ -57,7 +58,7 @@ def gerarorcamento():
     print("Quantidades:", quantidades)
     print("Valores unitários:", valores_unitarios)
 
-    return "Orçamento recebido"
+    return "Orçamento criado"
 
 if __name__ == "__main__":
     server = Server(app.wsgi_app)
