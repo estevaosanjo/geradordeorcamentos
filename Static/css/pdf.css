@@ -1,0 +1,73 @@
+:root {
+    --cor-primaria: #f0bf2d;
+    --cor-secundaria: #e6e1d3;
+    --cor-fundo: #f8f7f2;
+    --cor-texto: #424040;
+}
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    color: var(--cor-texto);
+    background-color: #ffffff;
+}
+
+/* Cabeçalho - logo, nome e contato */
+.cabecalho-pdf {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 15px;
+    background-color: var(--cor-fundo);
+}
+
+.logo-pdf {
+    grid-column: 1 / -1;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--cor-primaria);
+}
+.logo-pdf img{
+    display:block;
+    max-width: 180px;
+    max-height: 90px;
+    width: auto;
+    height: auto;
+}
+
+.dados-empresa-pdf,
+.contato-pdf {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dados-empresa-pdf h2 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.dados-empresa-pdf p,
+.contato-pdf p {
+    font-size: 11px;
+}
+
+
+.titulo-pdf{
+    padding: 20px 0 10px 20px;
+}
+
+.fundo-pdf{
+    margin: 8px;
+    font-size: 16px;
+    padding: 5px 15px;
+    border-radius: 6px;
+}
