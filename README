@@ -1,2 +1,54 @@
 -- Gerador de Orçamentos --
 
+Projeto pessoal de um gerador de orçamentos, desenvolvido para praticar HTML, CSS, JavaScript e Python com Flask.
+
+## Funcionalidades atuais
+
+- Formulário com dados da empresa e do cliente.
+- Inclusão e remoção de serviços.
+- Cálculo automático dos valores por serviço e do total geral com JavaScript.
+- Campos para forma de pagamento, prazo, validade e observações.
+- Envio das informações do formulário para o Flask, que atualmente recebe e exibe os dados no terminal.
+
+## Tecnologias
+
+- HTML e CSS para a interface.
+- JavaScript para interações e cálculos.
+- Python e Flask para receber e organizar as informações.
+- Livereload para auxiliar no desenvolvimento local.
+
+## Estrutura principal
+
+- `app.py`: aplicação Flask e rotas atuais.
+- `templates/index.html`: formulário de orçamento.
+- `static/css/style.css`: estilo do formulário.
+- `static/js/script.js`: serviços e cálculos.
+- `templates/orcamentopdf.html`: modelo do PDF em desenvolvimento.
+- `static/css/pdf.css`: estilo do PDF em desenvolvimento.
+- `routes/`: pasta reservada para futura organização das rotas.
+
+## Executar localmente
+
+Instale as dependências utilizadas atualmente:
+
+```bash
+pip install flask livereload
+```
+
+Depois execute:
+
+```bash
+python app.py
+```
+
+Acesse `http://localhost:5000` no navegador.
+
+## Próximas etapas
+
+- Finalizar o layout do PDF.
+- Gerar um PDF nativo com os dados do formulário.
+- Validar os serviços e valores no Python.
+- Adicionar temas de cores.
+- Estudar a implementação de um histórico de orçamentos por cliente.
+
+**Status:** projeto em desenvolvimento. A geração do PDF e o histórico ainda não estão implementados.
