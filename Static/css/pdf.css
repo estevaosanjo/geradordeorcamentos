@@ -1,9 +1,11 @@
+
 :root {
     --cor-primaria: #f0bf2d;
     --cor-secundaria: #e6e1d3;
     --cor-fundo: #f8f7f2;
     --cor-texto: #424040;
 }
+
 @page {
     size: A4;
     margin: 12mm;
@@ -21,7 +23,13 @@ body {
     background-color: #ffffff;
 }
 
-/* Cabeçalho - logo, nome e contato */
+.pagina-pdf {
+    width: 100%;
+    background-color: #ffffff;
+}
+
+
+/* Dados Empresa */
 .cabecalho-pdf {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -35,8 +43,9 @@ body {
     padding-bottom: 10px;
     border-bottom: 1px solid var(--cor-primaria);
 }
-.logo-pdf img{
-    display:block;
+
+.logo-pdf img {
+    display: block;
     max-width: 180px;
     max-height: 90px;
     width: auto;
@@ -61,13 +70,173 @@ body {
 }
 
 
-.titulo-pdf{
-    padding: 20px 0 10px 20px;
+
+.titulo-pdf {
+    background-color: var(--cor-primaria);
+    padding: 15px 20px;
+    text-align: center;
 }
 
-.fundo-pdf{
-    margin: 8px;
+.titulo-pdf h1 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+
+/* Conteúdo PDF */
+.fundo-pdf {
+    padding: 2px;
+    background-color: var(--cor-primaria);
+}
+
+.conteudo-pdf {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 15px;
+    background-color: var(--cor-fundo);
+}
+
+.dadoscliente-pdf {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+    padding: 15px;
+    background-color: var(--cor-fundo);
+    border-bottom: 1px solid var(--cor-primaria);
+}
+
+
+
+/* Tabela */
+.tabela-pdf {
+    grid-column: 1 / -1;
+}
+
+.tabela-pdf table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background-color: #ffffff;
+}
+
+.tabela-pdf thead {
+    display: table-header-group;
+}
+
+.tabela-pdf th,
+.tabela-pdf td {
+    padding: 10px;
+    border: 1px solid var(--cor-secundaria);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.tabela-pdf th {
+    background-color: var(--cor-secundaria);
+    font-weight: 600;
+}
+
+.tabela-pdf td {
+    background-color: #ffffff;
+    overflow-wrap: anywhere;
+}
+
+.tabela-pdf th:nth-child(n+3),
+.tabela-pdf td:nth-child(n+3) {
+    text-align: center;
+}
+
+.tabela-pdf tbody tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+
+/* Caixa Total */
+.total-pdf {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0;
+    break-inside: avoid;
+}
+
+.total-pdf strong {
     font-size: 16px;
-    padding: 5px 15px;
+    font-weight: 700;
+}
+
+.total-pdf span {
+    font-size: 18px;
+    font-weight: 700;
+    padding: 10px 15px;
+    background-color: var(--cor-secundaria);
     border-radius: 6px;
+}
+
+
+/* Informações Adicionais */
+.informacoes-pdf {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 10px 0;
+}
+
+.pagamento-pdf,
+.prazo-pdf,
+.validade-pdf,
+.observacoes-pdf {
+    padding: 12px;
+    background-color: #ffffff;
+    border: 1px solid var(--cor-secundaria);
+    border-radius: 6px;
+    break-inside: avoid;
+}
+
+.informacoes-pdf strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.informacoes-pdf p {
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.observacoes-pdf {
+    grid-column: 1 / -1;
+}
+
+
+/* Roda-pé */
+.rodape-pdf {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto);
+    font-size: 10px;
+    text-align: left;
+    break-inside: avoid;
+}
+
+.rodape-pdf a {
+    color: var(--cor-texto);
+    text-decoration: none;
+}
+
+.rodape-pdf img {
+    display: block;
+    width: 35px;
+    height: 20px;
+    object-fit: contain;
 }
