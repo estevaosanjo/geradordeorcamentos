@@ -40,14 +40,33 @@
         <section class="fundo-pdf">
 
             <main class="conteudo-pdf">
-                <section class="dadoscliente-pdf">
-                    <p>Nome do Cliente: João da Silva</p>
-                    <p>Número do Orçamento: 001</p>
-                    <p>Data: 01/08/2026</p>
+
+                <section class="dadoscliente-pdf">                    
+                    <div>
+                        <strong>Cliente</strong>
+                        <p>Nome do cliente</p>
+                    </div>
+
+                    <div>
+                        <strong>Nº Orçamento</strong>
+                        <p>001</p>
+                    </div>
+
+                    <div>
+                        <strong>Data</strong>
+                        <p>30/11/2026</p>
+                    </div>
                 </section>
 
                 <section class="tabela-pdf">
                     <table>
+                        <colgroup>
+                            <col style="width: 24%;">
+                            <col style="width: 34%;">
+                            <col style="width: 8%;">
+                            <col style="width: 17%;">
+                            <col style="width: 17%;">
+                        </colgroup>
                         <thead>
                             <tr>
                                 <th>Descrição</th>
@@ -74,14 +93,32 @@
                 </section>
 
                 <section class="total-pdf">
-                    <p>Total: R$ 350,00</p>
+                    <strong>Total Geral</strong>
+                    <span>R$ 300,00</span>
                 </section>
 
                 <section class="informacoes-pdf">
-                    <p>Validade do orçamento: 30 dias</p>
-                    <p>Forma de pagamento: À vista</p>
-                    <p>Observações: Este orçamento é válido por 30 dias a partir da data de emissão.</p>
+                    <div class="pagamento-pdf">
+                        <strong>Forma de pagamento</strong>
+                        <p>PIX ou transferência bancária</p>
+                    </div>
+
+                    <div class="prazo-pdf">
+                        <strong>Prazo de conclusão</strong>
+                        <p>5 dias úteis</p>
+                    </div>
+
+                    <div class="validade-pdf">
+                        <strong>Validade do orçamento</strong>
+                        <p>15 dias</p>
+                    </div>
+
+                    <div class="observacoes-pdf">
+                        <strong>Observações</strong>
+                        <p>Os serviços serão realizados conforme as condições acordadas com o cliente.</p>
+                    </div>
                 </section>
+
             </main>
 
             <footer class="rodape-pdf">
