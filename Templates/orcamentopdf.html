@@ -21,7 +21,7 @@
                     <img src="{{ logo_url }}" alt="Logo da Empresa">
                 {% endif %}
             </div>
-            <div class="dados_empresa-pdf">
+            <div class="dados-empresa-pdf">
                 <h2>Nome da Empresa</h2>
                 <p>CNPJ: 12.345.678/0001-90</p>
                 <p>Website: www.empresa.com</p>
@@ -69,21 +69,26 @@
                         </colgroup>
                         <thead>
                             <tr>
+                                <th>Serviço</th>
                                 <th>Descrição</th>
-                                <th>Quantidade</th>
-                                <th>Preço Unitário</th>
+                                <th>Qtd</th>
+                                <th>Valor Un.</th>
                                 <th>Total</th>
                             </tr>
                         </thead>
+
                         <tbody>
                             <tr>
-                                <td>Serviço 1</td>
+                                <td>Polimento</td>
+                                <td>Polimento de piso de mármore</td>
                                 <td>2</td>
                                 <td>R$ 100,00</td>
                                 <td>R$ 200,00</td>
                             </tr>
+
                             <tr>
-                                <td>Serviço 2</td>
+                                <td>Impermeabilização</td>
+                                <td>Impermeabilização de granito</td>
                                 <td>1</td>
                                 <td>R$ 150,00</td>
                                 <td>R$ 150,00</td>
@@ -122,10 +127,11 @@
             </main>
 
             <footer class="rodape-pdf">
-                <p>Criado por <a href="https://github.com/estevaosanjo" target="_blank">Estevão S. Anjo</a></p>
-                <label>
-                    <img src="/static/assinatura.png" alt="Assinatura"  width="35px" height="20px">
-                </label>
+                {% if logo_url %}
+                <div class="logo-pdf">
+                    <img src="{{ url_for('static', filename='assinatura.png') }}" alt="Assinatura">
+                </div>
+                {% endif %}
             </footer>
 
         </section>

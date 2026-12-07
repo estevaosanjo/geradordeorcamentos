@@ -17,8 +17,8 @@
     </head>
     <body>
     <div class="pagina">
-        <form action="{{ url_for('gerarorcamento') }}" method="post" enctype="multipart/form-data">
-            <header class = "cabecalho">
+        <form action="{{ url_for('pdf.gerarorcamento') }}" method="post" enctype="multipart/form-data">
+            <header class = "cabecalho">url
                 <div class="logo">
                     <label for="logo" class="titlogo">Logo da empresa:</label>
                     <input type="file" id="logo" name="logo" accept="image/png, image/jpeg, image/webp">
