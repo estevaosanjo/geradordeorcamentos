@@ -22,14 +22,14 @@
                 {% endif %}
             </div>
             <div class="dados-empresa-pdf">
-                <h2>Nome da Empresa</h2>
-                <p>CNPJ: 12.345.678/0001-90</p>
-                <p>Website: www.empresa.com</p>
+                <h2>{{ empresa.empresa }}</h2>
+                <p>CNPJ: {{ empresa.cnpj }}</p>
+                <p>Website: {{ empresa.website }}</p>
             </div>
             <div class="contato-pdf">
-                <p>Whatsapp: (11) 91234-5678</p>
-                <p>Instagram: @empresa</p>
-                <p>Email: contato@empresa.com</p>
+                <p>Whatsapp: {{ empresa.whatsapp }}</p>
+                <p>Instagram: @{{ empresa.instagram }}</p>
+                <p>Email: {{ empresa.email }}</p>
             </div>
         </header>
 
@@ -44,17 +44,17 @@
                 <section class="dadoscliente-pdf">                    
                     <div>
                         <strong>Cliente</strong>
-                        <p>Nome do cliente</p>
+                        <p>{{ cliente.nome }}</p>
                     </div>
 
                     <div>
                         <strong>Nº Orçamento</strong>
-                        <p>001</p>
+                        <p>{{ cliente.quantidade_orc }}</p>
                     </div>
 
                     <div>
                         <strong>Data</strong>
-                        <p>30/11/2026</p>
+                        <p>{{ cliente.data_orc }}</p>
                     </div>
                 </section>
 
@@ -78,52 +78,46 @@
                         </thead>
 
                         <tbody>
+                            {% for servico in lista_servicos %}
                             <tr>
-                                <td>Polimento</td>
-                                <td>Polimento de piso de mármore</td>
-                                <td>2</td>
-                                <td>R$ 100,00</td>
-                                <td>R$ 200,00</td>
+                                <td>{{ servico.nome }}</td>
+                                <td>{{ servico.descricao }}</td>
+                                <td>{{ servico.quantidade }}</td>
+                                <td>R$ {{ servico.valor_unitario }}</td>
+                                <td>R$ {{ servico.total }}</td>
                             </tr>
-
-                            <tr>
-                                <td>Impermeabilização</td>
-                                <td>Impermeabilização de granito</td>
-                                <td>1</td>
-                                <td>R$ 150,00</td>
-                                <td>R$ 150,00</td>
-                            </tr>
+                            {% endfor %}
                         </tbody>
                     </table>
                 </section>
 
                 <section class="total-pdf">
                     <strong>Total Geral</strong>
-                    <span>R$ 300,00</span>
+                    <span>{{ total_geral }}</span>
+                    </span>
                 </section>
 
-                <section class="informacoes-pdf">
-                    <div class="pagamento-pdf">
-                        <strong>Forma de pagamento</strong>
-                        <p>PIX ou transferência bancária</p>
-                    </div>
+            <section class="informacoes-pdf">
+                <div class="pagamento-pdf">
+                    <strong>Forma de pagamento</strong>
+                    <p>{{ informacoes.pagamento|default('Ex.: PIX ou transferência', true) }}</p>
+                </div>
 
-                    <div class="prazo-pdf">
-                        <strong>Prazo de conclusão</strong>
-                        <p>5 dias úteis</p>
-                    </div>
+                <div class="prazo-pdf">
+                    <strong>Prazo de conclusão</strong>
+                    <p>{{ informacoes.prazo|default('Ex.: 5 dias úteis', true) }}</p>
+                </div>
 
-                    <div class="validade-pdf">
-                        <strong>Validade do orçamento</strong>
-                        <p>15 dias</p>
-                    </div>
+                <div class="validade-pdf">
+                    <strong>Validade do orçamento</strong>
+                    <p>{{ informacoes.validade|default('Ex.: 5 dias', true) }}</p>
+                </div>
 
-                    <div class="observacoes-pdf">
-                        <strong>Observações</strong>
-                        <p>Os serviços serão realizados conforme as condições acordadas com o cliente.</p>
-                    </div>
-                </section>
-
+                <div class="observacoes-pdf">
+                    <strong>Observações</strong>
+                    <p>{{ informacoes.observacoes|default('Ex.: Informações adicionais sobre o serviço', true) }}</p>
+                </div>
+            </section>
             </main>
 
             <footer class="rodape-pdf">

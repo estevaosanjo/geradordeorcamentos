@@ -18,7 +18,7 @@
     <body>
     <div class="pagina">
         <form action="{{ url_for('pdf.gerarorcamento') }}" method="post" enctype="multipart/form-data">
-            <header class = "cabecalho">url
+            <header class = "cabecalho">
                 <div class="logo">
                     <label for="logo" class="titlogo">Logo da empresa:</label>
                     <input type="file" id="logo" name="logo" accept="image/png, image/jpeg, image/webp">
@@ -30,7 +30,7 @@
                     <input type="text" id="nome_empresa" name="nome_empresa" placeholder="Nome da empresa">
                     
                     <label for="cnpj">CNPJ</label>
-                    <input type="text" id="cnpj" name="CNPJ" placeholder="Digite o CNPJ">
+                    <input type="text" id="cnpj" name="cnpj" placeholder="Digite o CNPJ">
                     
                     <label for="website">Website</label>
                     <input type="text" id="website" name="website" placeholder="Digite o Website"> 
@@ -75,6 +75,7 @@
                     </div>
 
                     <section class="tabela-orc">
+
                             <table>
                                 <thead>
                                     <tr>
@@ -86,23 +87,23 @@
                                     </tr>   
                                 </thead>
                                 <tbody id="tabela">
-                                    <tr>
+                                    <tr data-servico-id="0">
                                         <td>
-                                            <textarea class="servico" name="servico" placeholder="Serviço"></textarea>
+                                            <textarea class="servico" name="servicos[0][nome]" placeholder="Serviço"></textarea>
                                         </td>
                                         <td>
-                                            <textarea class="descricao" name="descricao" placeholder="Descrição"></textarea>
+                                            <textarea class="descricao" name="servicos[0][descricao]" placeholder="Descrição"></textarea>
                                         </td>
                                         <td>
-                                            <input type="number" name="quantidade" class="quantidade" placeholder="0" step="1" min="0">
+                                            <input type="number" name="servicos[0][quantidade]" class="quantidade" placeholder="0" step="1" min="0">
                                         </td>
                                         <td>
-                                            <input type="number" name="valor_unitario" class="valor-unitario" placeholder="0,00" step="0.01" min="0">
+                                            <input type="number" name="servicos[0][valor_unitario]" class="valor-unitario" placeholder="0,00" step="0.01" min="0">
                                         </td>
                                         <td>
-                                            <input type="text" name="total" class="total" placeholder="0,00" readonly>
+                                            <input type="text" class="total" placeholder="0,00" readonly>
                                         </td>
-                                    </tr>
+                                     </tr>
                                 </tbody>
                             </table>
 
