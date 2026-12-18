@@ -1,8 +1,11 @@
-from flask import Blueprint, request, render_template, send_file
-from weasyprint import HTML
+from flask import Blueprint, request, render_template, send_file, current_app
+from weasyprint import HTML, CSS
+from pathlib import Path
 from io import BytesIO
 import re
 from decimal import Decimal, InvalidOperation
+import base64
+from PIL import Image, UnidentifiedImageError
 
 pdf_bp = Blueprint("pdf", __name__)
 
@@ -112,6 +115,38 @@ def gerarorcamento():
     }
 
     logo = request.files.get("logo")
+    logo_url = None
+
+    if logo and logo.filename:
+        tamanho_maximo = 2 * 1024 * 1024
+        dados_logo = logo.read(tamanho_maximo + 1)
+
+        if len(dados_logo) > tamanho_maximo:
+            return "A logo deve ter no máximo 2 MB", 400
+
+        try:
+            with Image.open(BytesIO(dados_logo)) as imagem:
+                formato = imagem.format
+
+                if imagem.width > 4000 or imagem.height > 4000:
+                    return "As dimensões da logo são muito grandes", 400
+
+                imagem.verify()
+
+        except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
+            return "A logo enviada não é uma imagem válida", 400
+
+        formatos_permitidos = {
+            "PNG": "image/png",
+            "JPEG": "image/jpeg",
+            "WEBP": "image/webp"
+        }
+
+        if formato not in formatos_permitidos:
+            return "Formato de imagem não permitido", 400
+
+        imagem_base64 = base64.b64encode(dados_logo).decode("ascii")
+        logo_url = f"data:{formatos_permitidos[formato]};base64,{imagem_base64}"
 
 
 
@@ -122,22 +157,27 @@ def gerarorcamento():
 
     html = render_template(
         "orcamentopdf.html",
-        empresa=empresa,
-        cliente=cliente,
-        lista_servicos=lista_servicos,
-        total_geral=total_geral,
-        informacoes=informacoes,
-        logo_url=None
+        empresa= empresa,
+        cliente= cliente,
+        lista_servicos= lista_servicos,
+        total_geral= total_geral,
+        informacoes= informacoes,
+        logo_url= logo_url
     )
+
+    caminho_css = Path(current_app.static_folder) / "css" / "pdf.css"
 
     pdf = HTML(
         string=html,
         base_url=request.url_root
-    ).write_pdf()
-
+    ).write_pdf(
+        stylesheets=[
+            CSS(filename=str(caminho_css))
+        ]
+    )
     return send_file(
         BytesIO(pdf),
-        mimetype="application/pdf",
-        as_attachment=True,
-        download_name="orcamento.pdf"
+        mimetype= "application/pdf",
+        as_attachment= True,
+        download_name= "orcamento.pdf"
     )

@@ -7,20 +7,19 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap"
         rel="stylesheet">
-        
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/pdf.css') }}">
+
 </head>
 <body>
     <div class="pagina-pdf">
        
         <header class="cabecalho-pdf"> 
+            {% if logo_url %}
             <div class="logo-pdf">
-                {% if logo_url %}
-                    <img src="{{ logo_url }}" alt="Logo da Empresa">
-                {% endif %}
+                <img src="{{ logo_url }}" alt="Logo da Empresa">
             </div>
+            {% endif %}
             <div class="dados-empresa-pdf">
                 <h2>{{ empresa.empresa }}</h2>
                 <p>CNPJ: {{ empresa.cnpj }}</p>
@@ -94,7 +93,6 @@
                 <section class="total-pdf">
                     <strong>Total Geral</strong>
                     <span>{{ total_geral }}</span>
-                    </span>
                 </section>
 
             <section class="informacoes-pdf">
@@ -121,11 +119,6 @@
             </main>
 
             <footer class="rodape-pdf">
-                {% if logo_url %}
-                <div class="logo-pdf">
-                    
-                </div>
-                {% endif %}
             </footer>
 
         </section>
