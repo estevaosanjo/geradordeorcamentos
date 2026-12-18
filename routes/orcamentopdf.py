@@ -1,4 +1,6 @@
-from flask import Blueprint, request, render_template
+from flask import Blueprint, request, render_template, send_file
+from weasyprint import HTML
+from io import BytesIO
 import re
 from decimal import Decimal, InvalidOperation
 
@@ -118,11 +120,24 @@ def gerarorcamento():
     print("Serviços organizados:", lista_servicos)
     print("Total geral:", total_geral)
 
-    return render_template(
+    html = render_template(
         "orcamentopdf.html",
         empresa=empresa,
         cliente=cliente,
         lista_servicos=lista_servicos,
         total_geral=total_geral,
-        informacoes=informacoes
+        informacoes=informacoes,
+        logo_url=None
+    )
+
+    pdf = HTML(
+        string=html,
+        base_url=request.url_root
+    ).write_pdf()
+
+    return send_file(
+        BytesIO(pdf),
+        mimetype="application/pdf",
+        as_attachment=True,
+        download_name="orcamento.pdf"
     )
